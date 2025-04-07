@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h4 class="mb-4 text-center">Register New Module</h4>
+
+    <div class="card shadow-sm p-4">
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Module Code -->
+            <div class="mb-3">
+                <label for="code" class="form-label">Module Code</label>
+                <input type="text" name="code" class="form-control" id="code" placeholder="e.g., CSC101" required>
+            </div>
+
+            <!-- Module Name -->
+            <div class="mb-3">
+                <label for="name" class="form-label">Module Name</label>
+                <input type="text" name="name" class="form-control" id="name" placeholder="e.g., Introduction to Computer Science" required>
+            </div>
+
+            <!-- Semester -->
+            <div class="mb-3">
+                <label for="semester" class="form-label">Semester</label>
+                <select name="semester" class="form-select" id="semester" required>
+                    <option value="" disabled selected>Select semester</option>
+                    <option value="Semester 1">Semester 1</option>
+                    <option value="Semester 2">Semester 2</option>
+                </select>
+            </div>
+
+            <!-- Register Button -->
+            <button type="submit" class="btn btn-success w-100 py-2">Register Module</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

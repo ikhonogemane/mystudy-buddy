@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h4 class="mb-4 text-center">Create New Assignment</h4>
+
+    <div class="card shadow-sm p-4">
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Select Module -->
+            <div class="mb-3">
+                <label for="module" class="form-label">Select Module</label>
+                <select name="module" class="form-select" id="module" required>
+                    <option value="" disabled selected>Select a module</option>
+                    {% for mod in modules %}
+                    <option value="{{ mod.id }}">{{ mod.code }} - {{ mod.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Assignment Title -->
+            <div class="mb-3">
+                <label for="title" class="form-label">Assignment Title</label>
+                <input type="text" name="title" class="form-control" id="title" placeholder="e.g., Research Essay" required>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+                <label for="description" class="form-label">Description (Optional)</label>
+                <textarea name="description" class="form-control" id="description" rows="4" placeholder="Optional details about the assignment"></textarea>
+            </div>
+
+            <!-- Due Date -->
+            <div class="mb-3">
+                <label for="due_date" class="form-label">Due Date</label>
+                <input type="datetime-local" name="due_date" class="form-control" id="due_date" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2">Create Assignment</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
