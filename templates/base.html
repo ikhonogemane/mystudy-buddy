@@ -97,11 +97,13 @@
     <!-- Sidebar -->
     <div class="sidebar">
         <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+        <br>
         <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
         <a href="{% url 'create_assignment' %}">Add Assignment</a>
-        <a href="{% url 'register_module' %}">Wellness Check</a>
+        <a href="{% url 'register_module' %}">Register Module</a>
         <a href="{% url 'submit_assessment_mark' %}">Submit Assignment Mark</a>
         <a href="{% url 'my_assignments' %}">View Assignments</a>
+        <a href="{% url 'wellness_check' %}">Wellness Check</a>
 
         <!-- Notifications Dropdown -->
         <div class="dropdown">

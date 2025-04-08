@@ -26,3 +26,13 @@ class MoodCheckForm(forms.ModelForm):
             'stress_level': forms.NumberInput(attrs={'class': 'form-control', 'min': 1, 'max': 10}),
             'note': forms.Textarea(attrs={'class': 'form-control', 'rows': 2}),
         }
+
+class MoodCheckForm(forms.ModelForm):
+    class Meta:
+        model = MoodCheck
+        fields = ['mood', 'stress_level', 'note']
+        widgets = {
+            'mood': forms.Select(attrs={'class': 'form-control'}),
+            'stress_level': forms.NumberInput(attrs={'class': 'form-control', 'min': 1, 'max': 10}),
+            'note': forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'Anything you want to note...'}),
+        }

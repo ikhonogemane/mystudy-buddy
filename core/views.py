@@ -6,7 +6,21 @@ from .forms import AssessmentMarkForm, ModuleForm, AssignmentForm, MoodCheckForm
 from collections import defaultdict
 from django.db.models import Sum
 from django.utils.timezone import now
+from datetime import datetime
 
+
+def signup(request):
+    return render(request, 'core/signup.html')
+
+def login(request):
+    if request.method == 'POST':
+        username = request.POST['username']
+
+        password = request.POST['password']
+        user = authenticate(username=username, password=password)
+        if user is not None:
+            login(request, user)
+            return redirect('signup')
 @login_required
 def home(request):
     return render(request, 'core/home.html')
@@ -30,6 +44,7 @@ def create_assignment(request):
     if request.method == 'POST':
         form = AssignmentForm(request.POST)
         if form.is_valid():
+            form.instance.student = request.user
             form.save()
             return redirect('dashboard')
     else:
@@ -152,3 +167,29 @@ def mood_check(request):
         'form': form,
         'today_check': today_check
     })
+
+
+
+@login_required
+def wellness_check(request):
+    if request.method == 'POST':
+        form = MoodCheckForm(request.POST)
+        if form.is_valid():
+            mood_check = form.save(commit=False)
+            mood_check.student = request.user
+            mood_check.timestamp = datetime.now()  # Use datetime.now() to set the timestamp
+            mood_check.save()
+
+            # Fetch breathing exercise message and audio URL based on the mood
+         
+            
+            # Return the updated form with the last saved mood data
+            return render(request, 'core/wellness_check.html', {
+                'form': MoodCheckForm(),  # Empty form for next entry
+                'last_mood': mood_check,
+
+            })
+    else:
+        form = MoodCheckForm()
+
+    return render(request, 'core/wellness_check.html', {'form': form})

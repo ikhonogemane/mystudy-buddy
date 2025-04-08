@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2>Wellness Check-In</h2>
+  <p>Take a deep breath, choose your mood, and share how you're feeling.</p>
+
+  <!-- Mood Form -->
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Submit Check-In</button>
+  </form>
+
+  <hr class="my-4">
+
+  <h5 style="text-align: center;">Lay down, close your eyes, and do this breathing exercise.</h5>
+  <!-- Breathing Animation -->
+
+  <div id="breathing-animation" style="text-align: center; margin-top: 20px;">
+    <video id="breathing-video" src="https://www.harmonicbreathing.com/wp-content/uploads/2022/06/Harmonic-Breathing-Sandwood-Bay.mp4" controls autoplay style="max-width: 100%; height: auto; border-radius: 10px;"></video>
+  </div>
+
+
+
+{% endblock %}

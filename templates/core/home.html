@@ -1,8 +1,162 @@
-<!-- templates/home.html -->
 {% extends 'base.html' %}
+
 {% block content %}
-<div class="container mt-5">
-    <h3>Welcome to StudyBuddy+</h3>
-    <p>This is your personalized academic and wellness dashboard.</p>
+<style>
+    .hero-section {
+        background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+        height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-overlay {
+        background-color: rgba(255, 255, 255, 0.85);
+        padding: 3rem;
+        border-radius: 2rem;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+        max-width: 700px;
+        text-align: center;
+    }
+
+    .btn-calming {
+        background-color: #a29bfe;
+        color: white;
+        border: none;
+        font-weight: bold;
+    }
+
+    .btn-calming:hover {
+        background-color: #6c5ce7;
+    }
+
+    .feature-card {
+        transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .quote-section {
+        background-color: rgba(255, 255, 255, 0.75);
+        padding: 40px;
+        border-radius: 1rem;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .quote-text {
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: #2d3436;
+    }
+
+    .quote-author {
+        font-size: 1.1rem;
+        font-style: italic;
+        color: #636e72;
+        margin-top: 10px;
+    }
+
+</style>
+
+<div class="hero-section">
+    <div class="hero-overlay fade-in">
+        <h1 class="display-4 text-primary mb-3">Welcome to StudyBuddy+</h1>
+        <p class="lead text-muted mb-4">
+            Your all-in-one academic and wellness companion. Stay on track, stay balanced.
+        </p>
+        <a href="{% url 'dashboard' %}" class="btn btn-calming btn-lg px-4">Go to Dashboard</a>
+    </div>
 </div>
+
+<!-- Features Section -->
+<section class="container mt-5 fade-in">
+    <div class="text-center mb-4">
+        <h2 class="text-primary">Why StudyBuddy+</h2>
+        <p class="text-muted">Designed to support your learning and mental wellness.</p>
+    </div>
+    <div class="row g-4">
+        <!-- Study Planner -->
+        <div class="col-md-3">
+            <div class="card feature-card shadow-sm h-100 text-center p-3">
+                <img src="https://cdn1.iconfinder.com/data/icons/online-education-indigo-vol-2/256/Homework-512.png" class="mx-auto mb-3" alt="Study Tracker" width="60">
+                <h5>Study Planner</h5>
+                <p class="text-muted">Organize tasks, schedule study sessions, and beat deadlines stress-free.</p>
+            </div>
+        </div>
+
+        <!-- Wellness Tips -->
+        <div class="col-md-3">
+            <div class="card feature-card shadow-sm h-100 text-center p-3">
+                <img src="https://cdn2.iconfinder.com/data/icons/edutainment-indigo-vol-1/256/Emotion_Intelligence-64.png" class="mx-auto mb-3" alt="Wellness" width="60">
+                <h5>Wellness Tips</h5>
+                <p class="text-muted">Take care of your mind with calming reminders and wellness content.</p>
+            </div>
+        </div>
+
+        <!-- Buddy System -->
+        <div class="col-md-3">
+            <div class="card feature-card shadow-sm h-100 text-center p-3">
+                <img src="https://cdn1.iconfinder.com/data/icons/online-education-indigo-vol-1/256/Community-64.png" class="mx-auto mb-3" alt="Buddy System" width="60">
+                <h5>Buddy System</h5>
+                <p class="text-muted">Connect with peers, share notes, and study together online.</p>
+            </div>
+        </div>
+
+        <!-- Grade Tracker -->
+        <div class="col-md-3">
+            <div class="card feature-card shadow-sm h-100 text-center p-3">
+                <img src="https://cdn1.iconfinder.com/data/icons/university-indigo-vol-1/256/Grade-512.png" class="mx-auto mb-3" alt="Track Grades" width="60">
+                <h5>Track Grades</h5>
+                <p class="text-muted">Monitor your progress with grade tracking to stay motivated and on target.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Motivational Quote Section -->
+<section class="container mt-5 fade-in">
+    <div class="quote-section">
+        <h3 class="quote-text" id="quote-text">Little progress is still progress.</h3>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+window.onload = () => {
+    // Define the quotes
+    const quotes = [
+        "Rise and shine, the world is waiting!",
+        "Start strong, finish stronger.",
+        "Today is a fresh start—make it count!",
+        "Keep going, you're doing great!",
+        "Halfway through—stay focused!",
+        "Little progress is still progress.",
+        "You’ve made it this far—rest and recharge.",
+        "Success is built on consistency.",
+        "Relax, reflect, and rise again tomorrow."
+    ];
+
+    // Function to get a random quote
+    function getRandomQuote() {
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        return quotes[randomIndex];
+    }
+
+    // Update the quote when the page loads
+    const quoteTextElement = document.getElementById("quote-text");
+    if (quoteTextElement) {
+        console.log("quoteTextElement found! Updating text...");
+        quoteTextElement.innerText = `“${getRandomQuote()}”`;
+    } else {
+        console.log("Error: quote-text element not found.");
+    }
+};
+</script>
 {% endblock %}
