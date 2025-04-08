@@ -6,24 +6,32 @@
     <form method="post">
         {% csrf_token %}
 
-        <div class="mb-3">
-            <label for="module" class="form-label">Select Module</label>
-            <select name="module" class="form-select" id="module" required>
-                <option value="" disabled selected>-- Select Module --</option>
-                {% for mod in modules %}
-                <option value="{{ mod.id }}">{{ mod.code }} - {{ mod.name }}</option>
-                {% endfor %}
-            </select>
+        <div class="row">
+            <div class="col">
+                <div class="mb-3">
+                    <label for="module" class="form-label">Select Module</label>
+                    <select name="module" class="form-select" id="module" required>
+                        <option value="" disabled selected>-- Select Module --</option>
+                        {% for mod in modules %}
+                        <option value="{{ mod.id }}">{{ mod.code }} - {{ mod.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="col">
+                <div class="mb-3">
+                    <label for="assessment_type" class="form-label">Assessment Type</label>
+                    <select name="assessment_type" class="form-select" id="assessment_type" required>
+                        <option value="" disabled selected>-- Choose Type --</option>
+                        <option value="Assignment">Assignment</option>
+                        <option value="Test">Test</option>
+                    </select>
+                </div>
+            </div>
         </div>
+        
 
-        <div class="mb-3">
-            <label for="assessment_type" class="form-label">Assessment Type</label>
-            <select name="assessment_type" class="form-select" id="assessment_type" required>
-                <option value="" disabled selected>-- Choose Type --</option>
-                <option value="Assignment">Assignment</option>
-                <option value="Test">Test</option>
-            </select>
-        </div>
+        
 
         <div class="mb-3">
             <label for="title" class="form-label">Assessment Title</label>

@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
-
+{% load custom_tags %}
 {% block content %}
 <div class="container mt-5">
-    <h4 class="mb-4 text-center">📊 Dashboard</h4>
+    <h4 class="mb-4 text-center">Dashboard</h4>
 
     <!-- Row for Side-by-Side Graphs -->
     <div class="row g-4">
@@ -70,7 +70,7 @@
 
 <!-- Mood Check-in Modal -->
 <div class="modal fade" id="moodCheckInModal" tabindex="-1" aria-labelledby="moodCheckInLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="moodCheckInLabel">Mood Check-In</h5>
@@ -78,30 +78,32 @@
             </div>
             <div class="modal-body">
                 {% if today_check %}
-                <div class="alert alert-success">
-                    You already checked in today: <strong>{{ today_check.mood }}</strong>
-                    (Stress level: {{ today_check.stress_level }})
+                <div class="alert alert-success mb-4">
+                    <strong>You've already checked in today:</strong> <span class="fw-bold">{{ today_check.mood }}</span>
+                    (Stress level: <span class="fw-bold">{{ today_check.stress_level }}</span>)
                 </div>
                 {% else %}
                 <form method="post">
                     {% csrf_token %}
                     <input type="hidden" name="submit_mood" value="1">
-                    <div class="row g-2">
-                        <div class="col-md-3">
-                            <label for="mood" class="form-label">Mood</label>
-                            {{ mood_form.mood }}
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label for="mood" class="form-label">Mood</label>
+                                {{ mood_form.mood|add_class:"form-control" }}  <!-- Add 'form-control' class for styling -->
+                            </div>
+                            <div class="col-md-4">
+                                <label for="stress_level" class="form-label">Stress Level (1–10)</label>
+                                {{ mood_form.stress_level|add_class:"form-control" }}  <!-- Add 'form-control' class for styling -->
+                            </div>
+                            <div class="col-md-4">
+                                <label for="note" class="form-label">Note (Optional)</label>
+                                {{ mood_form.note|add_class:"form-control" }}  <!-- Add 'form-control' class for styling -->
+                            </div>
                         </div>
-                        <div class="col-md-3">
-                            <label for="stress_level" class="form-label">Stress (1–10)</label>
-                            {{ mood_form.stress_level }}
-                        </div>
-                        <div class="col-md-4">
-                            <label for="note" class="form-label">Note (Optional)</label>
-                            {{ mood_form.note }}
-                        </div>
-                        <div class="col-md-2 d-grid align-items-end">
-                            <button type="submit" class="btn btn-primary mt-2">Submit</button>
-                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary px-4">Submit</button>
                     </div>
                 </form>
                 {% endif %}
@@ -110,18 +112,18 @@
     </div>
 </div>
 
-<!-- Performance Chart -->
-<div class="container mt-5">
-    <h4 class="mb-3 text-center">Performance Chart</h4>
-    <canvas id="performanceChart" height="120"></canvas>
-</div>
 
-<!-- Mood Trend Chart -->
-<div class="container mt-5">
-    <h4 class="mb-3 text-center">Mood Trend (Stress Level)</h4>
-    <canvas id="moodTrendChart" height="100"></canvas>
-</div>
 
+
+
+{% if not today_check_exists %}
+<script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', (event) => {
+        const moodModal = new bootstrap.Modal(document.getElementById('moodCheckInModal'));
+        moodModal.show();
+    });
+</script>
+{% endif %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
     // Mood Trend Chart
@@ -204,11 +206,7 @@
         }
     });
 
-    // Show modal if it's a new day and user hasn't checked in
-    {% if not today_check %}
-    const moodModal = new bootstrap.Modal(document.getElementById('moodCheckInModal'));
-    moodModal.show();
-    {% endif %}
+    
 </script>
 
 {% endblock %}

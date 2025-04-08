@@ -6,7 +6,7 @@ from .forms import AssessmentMarkForm, ModuleForm, AssignmentForm, MoodCheckForm
 from collections import defaultdict
 from django.db.models import Sum
 from django.utils.timezone import now
-from datetime import datetime
+from datetime import datetime, date
 
 
 def signup(request):
@@ -92,6 +92,15 @@ def submit_assessment_mark(request):
 
 @login_required
 def dashboard(request):
+
+    if request.method == 'POST':
+        form = MoodCheckForm(request.POST)
+        if form.is_valid():
+            mood_check = form.save(commit=False)
+            mood_check.student = request.user
+            mood_check.timestamp = timezone.now()
+            mood_check.save()
+            return redirect('dashboard')
     # Module performance as before
     modules = request.user.modules.all()
     assessments = AssessmentMark.objects.filter(student=request.user)
@@ -119,7 +128,14 @@ def dashboard(request):
     chart_data = [float(item['average']) for item in module_performance]
 
     # Mood Check
-    today_check = MoodCheck.objects.filter(student=request.user, timestamp__date=now().date()).first()
+    today_check_exists = False
+    if request.user.is_authenticated:
+        today_check = MoodCheck.objects.filter(student=request.user, timestamp__date=date.today()).first()
+        if today_check:
+            today_check_exists = True
+            print("Mood check exists for today:", today_check.timestamp)
+        else:
+            print("No mood check for today.")
     mood_form = MoodCheckForm()
 
     if request.method == 'POST' and 'submit_mood' in request.POST:
@@ -143,31 +159,10 @@ def dashboard(request):
         'chart_labels': chart_labels,
         'chart_data': chart_data,
         'mood_form': mood_form,
-        'today_check': today_check,
+        'today_check_exists': today_check_exists,
          'mood_labels': mood_labels,
         'mood_scores': mood_scores, 
     })
-
-
-@login_required
-def mood_check(request):
-    today_check = MoodCheck.objects.filter(student=request.user, timestamp__date=now().date()).first()
-
-    if request.method == 'POST':
-        form = MoodCheckForm(request.POST)
-        if form.is_valid():
-            mood = form.save(commit=False)
-            mood.student = request.user
-            mood.save()
-            return redirect('dashboard')
-    else:
-        form = MoodCheckForm()
-
-    return render(request, 'core/mood_check.html', {
-        'form': form,
-        'today_check': today_check
-    })
-
 
 
 @login_required
