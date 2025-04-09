@@ -2,16 +2,23 @@
 {% load static %}
 
 {% block content %}
+<div class="content-wrapper ">
+  <div class="container">
+      <h4 class="mb-4 text-center">Wellness Check-In</h4>
+      <p>Take a deep breath, choose your mood, and share how you're feeling.</p>
+      <div class="card shadow-lg p-4">  
+        <form method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill mt-3" style="background-color: #a29bfe">Submit Check-In</button>
+        </form>
+      </div>
+  </div>
+</div>
 <div class="container ">
-  <h2>Wellness Check-In</h2>
-  <p>Take a deep breath, choose your mood, and share how you're feeling.</p>
-
+  
   <!-- Mood Form -->
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="btn btn-primary">Submit Check-In</button>
-  </form>
+
 
   <hr class="my-4">
 
