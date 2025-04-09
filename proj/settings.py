@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-=(#j+jk%#0rpam679#%fr5a@v3bc)(1c^mej1*s(u+inr+t+i4
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'nhci-assignment.onrender.com']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'nhci-assignment.onrender.com', 'nhci-assignment-16zx.onrender.com']
 
 print("Settings")
 
