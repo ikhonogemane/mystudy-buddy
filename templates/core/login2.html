@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login/Signup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+  
+  <style>
+    /* CSS from above goes here */
+    * {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: linear-gradient(to right, #F3E5F5, #FFE0F0); /* Lavender to Soft Pink Gradient */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  width: 700px;
+  background: #E1BEE7; /* Mauve */
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  display: flex;
+}
+
+.form-container {
+  flex: 1;
+  padding: 40px;
+  transition: transform 0.6s ease-in-out;
+}
+
+.container.s--signup .form-container.sign-in {
+  transform: translateX(-100%);
+}
+
+.container.s--signup .form-container.sign-up {
+  transform: translateX(0);
+}
+
+.container.s--signup .form-container.sign-up {
+  transform: translateX(100%);
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+h2 {
+  color: #4A6572; /* Slightly dark color for text */
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-bottom: 1px solid #A3A3A3; /* Soft Grey */
+  background: #fff;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px;
+  background: #F3E5F5; /* Lavender */
+  color: #4A6572; /* Dark Text for contrast */
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #E1BEE7; /* Mauve Hover Effect */
+}
+
+.toggle-btn {
+  margin-top: 10px;
+  background: transparent;
+  color: #4A6572;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.errorlist {
+  color: red;
+  font-size: 0.9em;
+}
+
+  </style>
+</head>
+<body>
+
+<div class="container" id="auth-container">
+  <div class="form-container sign-in">
+    <form method="post">
+      {% csrf_token %}
+      <h2>Welcome Back</h2>
+      {{ login_form.non_field_errors }}
+      {{ login_form.username }}
+      {{ login_form.password }}
+      <button type="submit" name="login">Login</button>
+      <button type="button" class="toggle-btn" onclick="toggleForm()">Don't have an account? Sign Up</button>
+    </form>
+  </div>
+  <div class="form-container sign-up">
+    <form method="post">
+      {% csrf_token %}
+      <h2>Create Account</h2>
+      {{ signup_form.non_field_errors }}
+      {{ signup_form.username }}
+      {{ signup_form.email }}
+      {{ signup_form.password1 }}
+      {{ signup_form.password2 }}
+      <button type="submit" name="signup">Sign Up</button>
+      <button type="button" class="toggle-btn" onclick="toggleForm()">Already have an account? Sign In</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function toggleForm() {
+    document.getElementById('auth-container').classList.toggle('s--signup');
+  }
+</script>
+
+</body>
+</html>

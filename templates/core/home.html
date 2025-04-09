@@ -1,67 +1,202 @@
-{% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBuddy+</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #2d3436; /* Dark gray for text */
+        }
+    
+        /* Header Styles */
+        header {
+            background-color: #ffffff; /* White header for a clean look */
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+        }
+    
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+    
+        .header-logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #6c5ce7; /* Soft purple for the logo */
+            text-transform: uppercase;
+        }
+    
+        .header-buttons a {
+            color: #2d3436; /* Dark gray for links */
+            font-size: 1rem;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+    
+        .header-buttons a:hover {
+            color: #6c5ce7; /* Hover color matches primary color */
+        }
+    
+        /* Hero Section */
+        .hero-section {
+            background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+        }
+    
+        .hero-overlay {
+            background-color: rgba(255, 255, 255, 0.85); /* Light white overlay */
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            max-width: 600px;
+        }
+    
+        .hero-overlay h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #6c5ce7; /* Purple headline */
+        }
+    
+        .hero-overlay p {
+            font-size: 1.1rem;
+            color: #6c757d; /* Muted gray text */
+            margin-bottom: 1.5rem;
+        }
+    
+        .btn-calming {
+            background-color: #a0b2d3; /* Soft pink button */
+            color: white;
+            border: none;
+            font-weight: bold;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+    
+        .btn-calming:hover {
+            background-color: #c5e2f5; /* Darker pink on hover */
+        }
+    
+        /* Features Section */
+        section.container {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 0 20px;
+        }
+    
+        .text-primary {
+            color: #6c5ce7; /* Primary soft purple */
+        }
+    
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* 2 cards per row on large screens */
+            gap: 1.5rem;
+            justify-items: center;
+            margin-top: 2rem;
+        }
+    
+        .feature-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            background-color: white;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 2rem;
+        }
+    
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+    
+        .feature-card img {
+            width: 50px; /* Smaller icons for minimalism */
+            margin-bottom: 1rem;
+        }
+    
+        .feature-card h5 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #6c5ce7; /* Purple for headings */
+        }
+    
+        .feature-card p {
+            font-size: 1rem;
+            color: #6c757d; /* Muted gray for the text */
+        }
+    
+        /* Motivational Quote Section */
+        .quote-section {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+            max-width: 600px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+    
+        .quote-text {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #2d3436; /* Dark gray text for quote */
+        }
+    
+        /* Footer */
+        footer {
+            background-color: #ffffff; /* White footer */
+            color: #6c5ce7; /* Soft purple footer text */
+            padding: 30px 0;
+            text-align: center;
+        }
+    
+        footer .footer-links a {
+            color: #6c5ce7; /* Purple links */
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    
+        footer .footer-links a:hover {
+            color: #2d3436; /* Darker gray hover for links */
+        }
+    </style>
+</head>
+<body>
 
-{% block content %}
-<style>
-    .hero-section {
-        background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
-        height: 90vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .hero-overlay {
-        background-color: rgba(255, 255, 255, 0.85);
-        padding: 3rem;
-        border-radius: 2rem;
-        box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
-        max-width: 700px;
-        text-align: center;
-    }
-
-    .btn-calming {
-        background-color: #a29bfe;
-        color: white;
-        border: none;
-        font-weight: bold;
-    }
-
-    .btn-calming:hover {
-        background-color: #6c5ce7;
-    }
-
-    .feature-card {
-        transition: transform 0.3s;
-    }
-
-    .feature-card:hover {
-        transform: translateY(-5px);
-    }
-
-    .quote-section {
-        background-color: rgba(255, 255, 255, 0.75);
-        padding: 40px;
-        border-radius: 1rem;
-        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-        max-width: 600px;
-        margin: 0 auto;
-        text-align: center;
-    }
-
-    .quote-text {
-        font-size: 1.5rem;
-        font-weight: 500;
-        color: #2d3436;
-    }
-
-    .quote-author {
-        font-size: 1.1rem;
-        font-style: italic;
-        color: #636e72;
-        margin-top: 10px;
-    }
-
-</style>
+<!-- Header -->
+<header>
+    <div class="header-container">
+        <div class="header-logo">StudyBuddy+</div>
+        <div class="header-buttons">
+            <a href="{% url 'login' %}">Login</a>
+            <a href="#{% url 'home' %}">About</a>
+            <a href="#{% url 'home' %}">Contact Us</a>
+        </div>
+    </div>
+</header>
 
 <div class="hero-section">
     <div class="hero-overlay fade-in">
@@ -74,89 +209,88 @@
 </div>
 
 <!-- Features Section -->
-<section class="container mt-5 fade-in">
+<section class="container fade-in">
     <div class="text-center mb-4">
         <h2 class="text-primary">Why StudyBuddy+</h2>
         <p class="text-muted">Designed to support your learning and mental wellness.</p>
     </div>
-    <div class="row g-4">
+    <div class="features-grid">
         <!-- Study Planner -->
-        <div class="col-md-3">
-            <div class="card feature-card shadow-sm h-100 text-center p-3">
-                <img src="https://cdn1.iconfinder.com/data/icons/online-education-indigo-vol-2/256/Homework-512.png" class="mx-auto mb-3" alt="Study Tracker" width="60">
-                <h5>Study Planner</h5>
-                <p class="text-muted">Organize tasks, schedule study sessions, and beat deadlines stress-free.</p>
-            </div>
+        <div class="feature-card">
+            <img src="https://cdn1.iconfinder.com/data/icons/online-education-indigo-vol-2/256/Homework-512.png" alt="Study Tracker">
+            <h5>Study Planner</h5>
+            <p>Organize tasks, schedule study sessions, and beat deadlines stress-free.</p>
         </div>
 
         <!-- Wellness Tips -->
-        <div class="col-md-3">
-            <div class="card feature-card shadow-sm h-100 text-center p-3">
-                <img src="https://cdn2.iconfinder.com/data/icons/edutainment-indigo-vol-1/256/Emotion_Intelligence-64.png" class="mx-auto mb-3" alt="Wellness" width="60">
-                <h5>Wellness Tips</h5>
-                <p class="text-muted">Take care of your mind with calming reminders and wellness content.</p>
-            </div>
+        <div class="feature-card">
+            <img src="https://cdn2.iconfinder.com/data/icons/edutainment-indigo-vol-1/256/Emotion_Intelligence-64.png" alt="Wellness">
+            <h5>Wellness Tips</h5>
+            <p>Take care of your mind with calming reminders and wellness content.</p>
         </div>
 
         <!-- Buddy System -->
-        <div class="col-md-3">
-            <div class="card feature-card shadow-sm h-100 text-center p-3">
-                <img src="https://cdn1.iconfinder.com/data/icons/online-education-indigo-vol-1/256/Community-64.png" class="mx-auto mb-3" alt="Buddy System" width="60">
-                <h5>Buddy System</h5>
-                <p class="text-muted">Connect with peers, share notes, and study together online.</p>
-            </div>
+        <div class="feature-card">
+            <img src="https://cdn1.iconfinder.com/data/icons/online-education-indigo-vol-1/256/Community-64.png" alt="Buddy System">
+            <h5>Buddy System</h5>
+            <p>Connect with peers, share notes, and study together online.</p>
         </div>
 
         <!-- Grade Tracker -->
-        <div class="col-md-3">
-            <div class="card feature-card shadow-sm h-100 text-center p-3">
-                <img src="https://cdn1.iconfinder.com/data/icons/university-indigo-vol-1/256/Grade-512.png" class="mx-auto mb-3" alt="Track Grades" width="60">
-                <h5>Track Grades</h5>
-                <p class="text-muted">Monitor your progress with grade tracking to stay motivated and on target.</p>
-            </div>
+        <div class="feature-card">
+            <img src="https://cdn1.iconfinder.com/data/icons/university-indigo-vol-1/256/Grade-512.png" alt="Track Grades">
+            <h5>Track Grades</h5>
+            <p>Monitor your progress with grade tracking to stay motivated and on target.</p>
         </div>
     </div>
 </section>
 
 <!-- Motivational Quote Section -->
-<section class="container mt-5 fade-in">
+<section class="container fade-in">
     <div class="quote-section">
         <h3 class="quote-text" id="quote-text">Little progress is still progress.</h3>
     </div>
 </section>
 
-{% endblock %}
+<!-- Footer -->
+<footer>
+    <div class="footer-links">
+        <a href="{% url 'home' %}">About Us</a>
+        <a href="{% url 'home' %}">Contact Us</a>
+        <a href="{% url 'home' %}">Terms of Service</a>
+        <a href="{% url 'home' %}">Privacy Policy</a>
+    </div>
+    <p>&copy; 2025 StudyBuddy+. All rights reserved.</p>
+</footer>
 
-{% block scripts %}
 <script>
-window.onload = () => {
-    // Define the quotes
-    const quotes = [
-        "Rise and shine, the world is waiting!",
-        "Start strong, finish stronger.",
-        "Today is a fresh start—make it count!",
-        "Keep going, you're doing great!",
-        "Halfway through—stay focused!",
-        "Little progress is still progress.",
-        "You’ve made it this far—rest and recharge.",
-        "Success is built on consistency.",
-        "Relax, reflect, and rise again tomorrow."
-    ];
+    window.onload = () => {
+        // Define the quotes
+        const quotes = [
+            "Rise and shine, the world is waiting!",
+            "Start strong, finish stronger.",
+            "Today is a fresh start—make it count!",
+            "Keep going, you're doing great!",
+            "Halfway through—stay focused!",
+            "Little progress is still progress.",
+            "You’ve made it this far—rest and recharge.",
+            "Success is built on consistency.",
+            "Relax, reflect, and rise again tomorrow."
+        ];
 
-    // Function to get a random quote
-    function getRandomQuote() {
-        const randomIndex = Math.floor(Math.random() * quotes.length);
-        return quotes[randomIndex];
-    }
+        // Function to get a random quote
+        function getRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            return quotes[randomIndex];
+        }
 
-    // Update the quote when the page loads
-    const quoteTextElement = document.getElementById("quote-text");
-    if (quoteTextElement) {
-        console.log("quoteTextElement found! Updating text...");
-        quoteTextElement.innerText = `“${getRandomQuote()}”`;
-    } else {
-        console.log("Error: quote-text element not found.");
-    }
-};
+        // Update the quote when the page loads
+        const quoteTextElement = document.getElementById("quote-text");
+        if (quoteTextElement) {
+            quoteTextElement.innerText = `“${getRandomQuote()}”`;
+        }
+    };
 </script>
-{% endblock %}
+
+</body>
+</html>

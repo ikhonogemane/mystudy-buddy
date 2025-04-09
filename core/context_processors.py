@@ -1,7 +1,7 @@
 from datetime import timedelta
 from django.utils.timezone import now
 from .models import Assignment, AssessmentMark
-
+print("hey")
 def notification_context(request):
     if request.user.is_authenticated:
         today = now()
@@ -19,6 +19,7 @@ def notification_context(request):
         )
 
         notifications = list(assignments) + list(assessments)
+        print(notifications)
         return {
             'notifications': notifications,
             'notification_count': len(notifications)

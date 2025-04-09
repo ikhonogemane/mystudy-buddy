@@ -11,13 +11,42 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
 
-    <!-- Sidebar and Navbar Styling -->
     <style>
+        /* General Reset */
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #f9f9f9;
             margin: 0;
+            padding: 0;
+            background-color: #f4f7fc; /* Soft light blueish-gray background */
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header Styling */
+        .header {
+            background-color: #a29bfe; /* Lighter purple */
+            color: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* Footer Styling */
+        .footer {
+            background-color: #a29bfe; /* Lighter purple */
+            color: #f8f8f8;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
         }
 
         /* Sidebar Styling */
@@ -25,106 +54,157 @@
             position: fixed;
             top: 0;
             left: 0;
-            bottom: 0;
+            height: 100vh;
             width: 250px;
-            background-color: #00796b; /* Calming teal/green color */
-            color: white;
-            padding-top: 20px;
-            padding-left: 10px;
-            padding-right: 10px;
+            background-color: #b3b8ff; /* Lighter, semi-transparent purple */
+            color: #333;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+            padding-top: 0px;
             transition: all 0.3s ease;
         }
 
-        .sidebar a {
+        .sidebar .profile {
+            text-align: left;
+            margin-top: 0px;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background-color: #a29bfe; /* Lighter purple */
             color: white;
-            padding: 10px;
-            font-size: 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar .profile i {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+
+        .sidebar .profile h5 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .sidebar .profile p {
+            font-size: 0.9rem;
+            color: #f8f8f8;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            color: #333;
+            padding: 12px 15px;
+            font-size: 1.1rem;
             text-decoration: none;
-            display: block;
-            border-radius: 5px;
-            margin-bottom: 15px;
-            transition: background-color 0.3s;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
         }
 
         .sidebar a:hover {
-            background-color: #004d40; /* Darker shade of teal/green for hover */
+            background-color: #a29bfe; /* Lighter purple on hover */
+            color: white;
         }
 
-        .sidebar .active {
-            background-color: #1cc88a; /* Soft mint green for active links */
+        .sidebar .logout {
+            position: absolute;
+            bottom: px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #f5b7b1; /* Softer red */
+            color: white;
+            padding: 12px 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-align: center;
+            width: 90%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .sidebar .logout:hover {
+            background-color: #f08080; /* Softer red for hover effect */
         }
 
         /* Main Content Styling */
         .main-content {
             margin-left: 250px;
-            padding: 20px;
+            
+           
         }
 
         /* Navbar Styling */
-        .navbar-brand {
-            font-weight: 600;
-            font-size: 1.6rem;
-            color: #ffffff;
+        .navbar-light .navbar-nav .nav-link {
+            color: #333;
         }
 
-        .navbar-dark .navbar-nav .nav-link {
-            color: #ffffff;
+        .navbar-light .navbar-nav .nav-link:hover {
+            color: #a29bfe; /* Lighter purple on hover */
         }
 
-        .navbar-dark .navbar-nav .nav-link:hover {
-            color: #1cc88a; /* Highlight color on hover */
-        }
-
-        /* Notifications Dropdown */
-        .dropdown-menu {
-            width: 300px;
-        }
-
-        /* Sidebar Toggle Button Styling */
-        .sidebar-toggle {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background-color: transparent;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-        }
-
-        /* Responsive Design for Sidebar */
+        /* Mobile Responsiveness */
         @media (max-width: 768px) {
             .sidebar {
-                width: 200px;
+                position: absolute;
+                left: -250px;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.show {
+                left: 0;
             }
 
             .main-content {
                 margin-left: 0;
-            }
-
-            .sidebar a {
-                font-size: 0.9rem;
+                padding: 15px;
             }
         }
     </style>
+
 </head>
 
 <body>
 
+    <!-- Header -->
+    <header>
+        <nav class="header py-3">
+            <h4>Welcome, {{ user.username }}</h4>
+        </nav>
+    </header>
+
     <!-- Sidebar -->
     <div class="sidebar">
-        {% comment %}<button class="sidebar-toggle" id="sidebarToggle">☰</button>{% endcomment %}
-        <br>
-        <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
-        <a href="{% url 'create_assignment' %}">Add Assignment</a>
-        <a href="{% url 'register_module' %}">Register Module</a>
-        <a href="{% url 'submit_assessment_mark' %}">Submit Assignment Mark</a>
-        <a href="{% url 'my_assignments' %}">View Assignments</a>
-        <a href="{% url 'wellness_check' %}">Wellness Check</a>
+        <!-- Profile Section -->
+        <div class="profile">
+            <i class="fas fa-user-circle"></i> <!-- User Icon -->
+            <div>
+                <h5>{{ user.username }}</h5>
+                <p>{{ user.first_name }} {{ user.last_name }}</p>
+            </div>
+        </div>
 
-        <!-- Notifications Dropdown -->
-        <div class="dropdown">
+        <!-- Home Link -->
+        <a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a>
+
+        <!-- Other Links -->
+        <a href="{% url 'dashboard' %}" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="{% url 'create_assignment' %}"><i class="fas fa-plus-circle"></i> Add Assignment</a>
+        <a href="{% url 'register_module' %}"><i class="fas fa-book"></i> Register Module</a>
+        <a href="{% url 'submit_assessment_mark' %}"><i class="fas fa-check-circle"></i> Submit Mark</a>
+        <a href="{% url 'my_assignments' %}"><i class="fas fa-list"></i> View Assignments</a>
+        <a href="{% url 'wellness_check' %}"><i class="fas fa-heartbeat"></i> Wellness Check</a>
+
+           <!-- Notifications Dropdown -->
+           <div class="dropdown">
             <a href="#" class="nav-link dropdown-toggle position-relative" id="notificationDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Notifications
+                <i class="fas fa-bell"></i>Notifications
                 {% if notification_count > 0 %}
                 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                     {{ notification_count }}
@@ -144,44 +224,43 @@
                 {% endif %}
             </ul>
         </div>
+
+        <!-- Logout Button -->
+        <a href="{% url 'logout' %}" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
     </div>
 
     <!-- Main Content -->
     <div class="main-content">
-        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-            <div class="container">
-                <a class="navbar-brand" href="{% url 'dashboard' %}">StudyBuddy+</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
-                        {% if user.is_authenticated %}
-                        <li class="nav-item">
-                            <span class="nav-link">Hello, {{ user.username }}</span>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'logout' %}">Logout</a>
-                        </li>
-                        {% else %}
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <button id="sidebarToggle" class="btn btn-link d-lg-none">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if user.is_authenticated %}
+                        <!-- Authenticated user links can be added here -->
+                    {% else %}
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'login' %}">Login</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
                         </li>
-                        {% endif %}
-                    </ul>
-                </div>
+                    {% endif %}
+                </ul>
             </div>
         </nav>
 
         {% block content %}{% endblock %}
     </div>
 
-    <!-- Include Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Footer -->
+    <footer class="footer py-3">
+        <p>&copy; 2025 StudyBuddy+. All rights reserved.</p>
+    </footer>
 
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <!-- Sidebar Toggle Script -->
     <script>
@@ -189,7 +268,7 @@
         const sidebar = document.querySelector('.sidebar');
         
         sidebarToggle.addEventListener('click', () => {
-            sidebar.classList.toggle('collapsed');
+            sidebar.classList.toggle('show');
         });
     </script>
 </body>
