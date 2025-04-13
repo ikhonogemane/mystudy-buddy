@@ -114,7 +114,7 @@ def register_module(request):
             module = form.save()
             messages.success(request, 'Module registered successfully.')
             module.students.add(request.user)
-            return redirect('dashboard')
+            return redirect('register_module')
     else:
         form = ModuleForm()
     return render(request, 'core/register_module.html', {'form': form})
@@ -257,6 +257,7 @@ def wellness_check(request):
             mood_check.student = request.user
             mood_check.timestamp = datetime.now()  # Use datetime.now() to set the timestamp
             mood_check.save()
+            messages.success(request, 'Mood check submitted successfully.')
 
             return render(request, 'core/wellness_check.html', {
                 'form': MoodCheckForm(),  # Empty form for next entry
