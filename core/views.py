@@ -112,6 +112,7 @@ def register_module(request):
         form = ModuleForm(request.POST)
         if form.is_valid():
             module = form.save()
+            messages.success(request, 'Module registered successfully.')
             module.students.add(request.user)
             return redirect('dashboard')
     else:
@@ -128,7 +129,8 @@ def create_assignment(request):
         if form.is_valid():
             form.instance.student = request.user
             form.save()
-            return redirect('dashboard')
+            messages.success(request, 'Assignment created successfully.')
+            return redirect('create_assignment')
     else:
         form = AssignmentForm()
 
@@ -165,7 +167,8 @@ def submit_assessment_mark(request):
             mark = form.save(commit=False)
             mark.student = request.user
             mark.save()
-            return redirect('dashboard')
+            messages.success(request, 'Assessment mark submitted successfully.')
+            return redirect('submit_assessment_mark')
     else:
         form = AssessmentMarkForm()
 

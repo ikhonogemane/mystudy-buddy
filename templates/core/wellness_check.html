@@ -4,6 +4,16 @@
 {% block content %}
 <div class="content-wrapper ">
   <div class="container">
+    {% if messages %}
+    <div class="mt-2">
+        {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
       <h4 class="mb-4 text-center">Wellness Check-In</h4>
       <p>Take a deep breath, choose your mood, and share how you're feeling.</p>
       <div class="card shadow-lg p-4">  
