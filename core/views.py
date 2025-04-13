@@ -102,7 +102,6 @@ def login_signup_view(request):
     })
 
 # Home View
-@login_required
 def home(request):
     return render(request, 'core/home.html')
 
